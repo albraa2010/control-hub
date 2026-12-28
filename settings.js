@@ -102,7 +102,7 @@
             '<input class="input" type="number" min="0" step="5" value="' + (st.limits.holiday == null ? '' : st.limits.holiday) + '" data-change="lim:holiday" placeholder="' + CH.t('noLimitPlaceholder') + '"></div>' +
           '<div class="field" style="margin:0;flex:0 0 110px"><label>' + CH.t('grace') + '</label>' +
             '<input class="input" type="number" min="0" max="30" step="1" value="' + (st.limits.grace || 0) + '" data-change="lim:grace"></div>' +
-        '</div><div class="hint">' + CH.t('limitsSavedNote') + ' ' + CH.t('localOnlyNote') + '</div></div>' +
+        '</div><div class="hint">' + CH.t('limitsDbNote') + '</div></div>' +
 
       '<div class="card"><div class="card-head"><div class="card-title">' + CH.t('perApp') + '</div>' +
         '<div class="card-sub">' + CH.t('minutesShort') + ' · ' + CH.t('grace') + '</div></div>' +
@@ -117,7 +117,7 @@
               '<input class="input" style="width:96px;height:30px" type="number" min="0" step="5" value="' + (s.limit == null ? '' : s.limit) + '" data-change="lim:app" data-key="' + s.key + '" placeholder="∞">' +
               '<input class="input" style="width:80px;height:30px" type="number" min="0" max="30" value="' + (s.grace || 0) + '" data-change="lim:graceApp" data-key="' + s.key + '" title="' + CH.t('grace') + '">' +
               '<button class="btn sm" data-act="win:open-svc" data-key="' + s.key + '">' + CH.t('open') + '</button>' +
-              (s.local ? '<span class="pill">' + CH.t('localOnlyNote') + '</span>' : '') +
+              (s.local ? '<span class="pill">' + CH.t('localPill') + '</span>' : '') +
             '</div></div></div>';
         }).join('') + '</div>' +
     '</div>';

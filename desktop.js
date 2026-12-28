@@ -487,10 +487,60 @@
     CH.run('form:' + f.dataset.form, f, e);
   });
 
+  /* ---------------------- عزل النص اللاتيني (bidi) ----------------------- */
+  const LATIN = /[A-Za-z][A-Za-z0-9@._:\/\-]*(?:[ \u00A0]+[A-Za-z][A-Za-z0-9@._:\/\-]*)*/g;
+  const BIDI_SKIP = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, INPUT: 1, OPTION: 1, BDI: 1, CODE: 1, PRE: 1 };
+
+  function isolateBidi(root) {
+    if (!root) return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    const nodes = [];
+    let n;
+    while ((n = walker.nextNode())) {
+      const v = n.nodeValue;
+      if (!v || !/[A-Za-z]/.test(v)) continue;
+      const p = n.parentElement;
+      if (!p || BIDI_SKIP[p.tagName]) continue;
+      nodes.push(n);
+    }
+    nodes.forEach(node => {
+      const text = node.nodeValue;
+      let m, last = 0, frag = null;
+      LATIN.lastIndex = 0;
+      while ((m = LATIN.exec(text))) {
+        if (!frag) frag = document.createDocumentFragment();
+        if (m.index > last) frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+        const b = document.createElement('bdi');
+        b.textContent = m[0];
+        frag.appendChild(b);
+        last = m.index + m[0].length;
+      }
+      if (!frag) return;
+      if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+      node.parentNode.replaceChild(frag, node);
+    });
+  }
+  CH.isolateBidi = isolateBidi;
+  CH.bidiWatch = function () {
+    ['#shell', '#winLayer', '#toastRoot'].forEach(sel => {
+      const el = document.querySelector(sel);
+      if (!el || el.__bidiWatched) return;
+      el.__bidiWatched = true;
+      isolateBidi(el);
+      let queued = false;
+      new MutationObserver(() => {
+        if (queued) return;
+        queued = true;
+        setTimeout(() => { queued = false; isolateBidi(el); }, 60);
+      }).observe(el, { childList: true, subtree: true, characterData: true });
+    });
+  };
+
   /* ------------------------------- boot --------------------------------- */
   CH.boot = async function () {
     CH.load();
     mount();
+    CH.bidiWatch();
     const bootEl = document.getElementById('boot');
     if (bootEl) { bootEl.classList.add('hide'); setTimeout(() => bootEl.remove(), 500); }
     setInterval(CH.tick, 1000);

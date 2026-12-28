@@ -84,6 +84,8 @@ window.CH = window.CH || {};
       sharedStudy: 'الحد المشترك · يوم دراسة', sharedHoliday: 'الحد المشترك · إجازة',
       kindStudy: 'مذاكرة', kindSleep: 'نوم', kindBreak: 'راحة',
       localOnlyNote: 'الإعدادات دي محفوظة على الجهاز (مفيش عمود ليها في قاعدة البيانات).',
+      limitsDbNote: 'الحد المشترك ودقايق السماح بيتحفظوا في حسابك. حدود كل تطبيق لوحده وسماحه محفوظين على الجهاز لحد ما نضيف عمود ليهم.',
+      localPill: 'على الجهاز',
       todayLimit: 'حد النهاردة', open: 'افتح'
     },
     en: {
@@ -153,6 +155,8 @@ window.CH = window.CH || {};
       sharedStudy: 'Shared limit · study day', sharedHoliday: 'Shared limit · holiday',
       kindStudy: 'Study', kindSleep: 'Sleep', kindBreak: 'Break',
       localOnlyNote: 'Saved on this device (there is no column for it in the database).',
+      limitsDbNote: 'The shared limit and grace minutes save to your account. Per-app limits and their grace stay on this device until there is a column for them.',
+      localPill: 'On device',
       todayLimit: 'Today limit', open: 'Open'
     }
   };
