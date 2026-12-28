@@ -248,7 +248,7 @@ window.CH = window.CH || {};
       v: 2,
       createdAt: Date.now(),
       user: null,
-      device: { id: DB.uuid(), key: 'dev-' + Math.random().toString(36).slice(2, 8), label: deviceLabel(), platform: navigator.platform || 'web' },
+      device: { id: DB.uuid(), key: 'dev-' + Math.random().toString(36).slice(2, 8), label: deviceLabel(), platform: devicePlatform() },
       prefs: { theme: 'dark', lang: 'ar', wallpaper: { type: 'preset', value: 'aurora' }, accent: '#6C8CFF', introSeen: false },
       services: defaultServices(),
       limits: { study: 160, holiday: 240, grace: 2, rule: 'fri_sat' },
@@ -274,6 +274,17 @@ window.CH = window.CH || {};
     return 'Browser';
   }
   CH.deviceLabel = deviceLabel;
+  /* القيم المسموحة في registered_devices.platform */
+  function devicePlatform() {
+    const ua = navigator.userAgent;
+    if (/Android/i.test(ua)) return 'android';
+    if (/iPhone|iPad|iPod/i.test(ua)) return 'ios';
+    if (/Windows/i.test(ua)) return 'windows';
+    if (/Mac OS X|Macintosh/i.test(ua)) return 'macos';
+    if (/Linux/i.test(ua)) return 'linux';
+    return 'web';
+  }
+  CH.devicePlatform = devicePlatform;
 
   function normalize(raw) {
     const d = defaultState();
@@ -283,6 +294,7 @@ window.CH = window.CH || {};
     s.prefs.wallpaper = Object.assign({}, d.prefs.wallpaper, (raw.prefs && raw.prefs.wallpaper) || {});
     s.limits = Object.assign({}, d.limits, raw.limits || {});
     s.device = Object.assign({}, d.device, raw.device || {});
+    if (['android','ios','windows','macos','linux','web'].indexOf(s.device.platform) === -1) s.device.platform = devicePlatform();
     s.sync = Object.assign({}, d.sync, raw.sync || {});
     if (!Array.isArray(s.services) || !s.services.length) s.services = d.services;
     s.services = s.services.map(x => Object.assign({ grace: 2, enabled: true }, x));
