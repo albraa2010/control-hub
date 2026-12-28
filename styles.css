@@ -188,7 +188,11 @@ html[data-theme="light"] .topbar{background:linear-gradient(to bottom, rgba(255,
 }
 .win-btn:hover{background:var(--hover);border-color:var(--line);color:var(--text)}
 .win-btn.close:hover{background:rgba(248,113,113,.18);border-color:rgba(248,113,113,.45);color:#ffd8d8}
-.win-body{flex:1;overflow:auto;position:relative;min-height:0}
+.win-body{flex:1;overflow-y:auto;overflow-x:hidden;position:relative;min-height:0;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:rgba(140,155,190,.45) transparent}
+.win-body::-webkit-scrollbar{width:9px}
+.win-body::-webkit-scrollbar-thumb{background:rgba(140,155,190,.35);border-radius:8px}
+.win-body::-webkit-scrollbar-thumb:hover{background:rgba(140,155,190,.55)}
+.win-body::-webkit-scrollbar-track{background:transparent}
 .win-body.nopad{padding:0}
 .win-resize{position:absolute;width:16px;height:16px;z-index:5}
 .win-resize.se{left:0;bottom:0;cursor:nesw-resize}
@@ -238,6 +242,10 @@ html[data-theme="light"] .topbar{background:linear-gradient(to bottom, rgba(255,
 }
 .panel.open{display:block}
 @keyframes panelIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+.panel{scrollbar-width:thin;scrollbar-color:rgba(140,155,190,.45) transparent}
+.panel::-webkit-scrollbar{width:9px}
+.panel::-webkit-scrollbar-thumb{background:rgba(140,155,190,.35);border-radius:8px}
 .panel-start{bottom:70px;left:50%;transform:translateX(-50%);width:min(560px,94vw);max-height:min(70vh,620px);overflow:auto}
 .panel-notif{top:46px;left:10px;width:min(360px,94vw);max-height:min(72vh,560px);overflow:auto}
 .panel-quick{top:46px;left:10px;width:min(320px,94vw)}
@@ -290,7 +298,7 @@ html[data-theme="light"] .topbar{background:linear-gradient(to bottom, rgba(255,
 .switch.on::after{right:20px;background:var(--accent)}
 
 /* ------------------------------ content -------------------------------- */
-.view{padding:16px 16px 22px}
+.view{padding:16px 20px 24px}
 .view-tight{padding:0}
 .v-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:14px}
 .v-title{font-size:16px;font-weight:800;letter-spacing:.2px}

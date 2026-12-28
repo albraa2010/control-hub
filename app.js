@@ -640,12 +640,15 @@ window.CH = window.CH || {};
     const jobs = [];
 
     jobs.push(DB.updateWhere('profiles', { id: DB.user.id }, {
-      theme: st.prefs.theme, locale: st.prefs.lang, updated_at: nowISO()
+      theme: st.prefs.theme, locale: st.prefs.lang,
+      background_url: (st.prefs.wallpaper && st.prefs.wallpaper.type === 'image') ? st.prefs.wallpaper.value : null,
+      updated_at: nowISO()
     }));
 
     jobs.push(DB.updateWhere('usage_limits', { user_id: DB.user.id }, {
       shared_limit_study: Math.round(Number(st.limits.study) || 0),
       shared_limit_holiday: Math.round(Number(st.limits.holiday) || 0),
+      grace_minutes: Math.max(0, Math.round(Number(st.limits.grace) || 0)),
       updated_at: nowISO()
     }));
 
@@ -660,7 +663,7 @@ window.CH = window.CH || {};
     st.focus.forEach(f => {
       const payload = {
         kind: f.kind, days: f.days, start_time: CH.hm(f.start) + ':00', end_time: CH.hm(f.end) + ':00',
-        enabled: !!f.enabled, updated_at: nowISO()
+        enabled: !!f.enabled, allowed_services: Array.isArray(f.allowed) ? f.allowed : [], updated_at: nowISO()
       };
       if (f.persisted && isUUID(f.id)) {
         jobs.push(DB.updateWhere('focus_schedules', { user_id: DB.user.id, id: f.id }, payload));
@@ -714,11 +717,13 @@ window.CH = window.CH || {};
       st.prefs.theme = res.profile.theme === 'light' ? 'light' : 'dark';
       st.prefs.lang = res.profile.locale === 'en' ? 'en' : 'ar';
       st.profileName = res.profile.display_name || st.profileName || null;
+      if (res.profile.background_url) st.prefs.wallpaper = { type: 'image', value: res.profile.background_url };
     }
     if (res.limits) {
       if (res.limits.shared_limit_study != null) st.limits.study = res.limits.shared_limit_study;
       if (res.limits.shared_limit_holiday != null) st.limits.holiday = res.limits.shared_limit_holiday;
       if (res.limits.day_type_rule) st.limits.rule = res.limits.day_type_rule;
+      if (res.limits.grace_minutes != null) st.limits.grace = res.limits.grace_minutes;
     }
     if (Array.isArray(res.services) && res.services.length) {
       res.services.forEach(r => {
@@ -741,7 +746,8 @@ window.CH = window.CH || {};
         return {
           id: r.id, kind: r.kind, days: Array.isArray(r.days) ? r.days : [],
           start: CH.hm(r.start_time), end: CH.hm(r.end_time), enabled: !!r.enabled,
-          allowed: match ? (match.allowed || []) : [], persisted: true
+          allowed: Array.isArray(r.allowed_services) ? r.allowed_services : (match ? (match.allowed || []) : []),
+          persisted: true
         };
       });
       local.forEach(f => { if (!merged.some(m => m.id === f.id || m.kind === f.kind)) merged.push(f); });
