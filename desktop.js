@@ -58,6 +58,7 @@
     let x = Math.max(12, (vw - w) / 2 + (n - 2) * 26);
     let y = Math.max(50, 56 + n * 22);
     if (!isMobile) { el.style.left = x + 'px'; el.style.top = y + 'px'; el.style.width = w + 'px'; el.style.height = h + 'px'; }
+    else { el.classList.add('max'); el.style.left = '0'; el.style.top = '0'; el.style.width = '100%'; el.style.height = '100%'; }
     el.style.zIndex = ++zTop;
 
     el.innerHTML =
@@ -78,9 +79,9 @@
       '<div class="win-resize s" data-rs="s"></div>';
 
     document.getElementById('winLayer').appendChild(el);
-    const rec = { key, el, body: el.querySelector('[data-body]'), minimized: false, maximized: false, prev: null, z: ++zTop, blocked: false };
+    const rec = { key, el, body: el.querySelector('[data-body]'), minimized: false, maximized: !!isMobile, prev: null, z: ++zTop, blocked: false, mobile: !!isMobile };
     wins.set(key, rec);
-    bindDrag(rec);
+    if (!isMobile) bindDrag(rec);
     el.addEventListener('pointerdown', () => focus(key), true);
     return rec;
   }
@@ -99,9 +100,10 @@
     head.addEventListener('pointerdown', e => {
       if (e.target.closest('button')) return;
       if (rec.maximized) return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
       const r = rec.el.getBoundingClientRect();
       const sx = e.clientX, sy = e.clientY, ox = r.left, oy = r.top;
-      head.setPointerCapture(e.pointerId);
+      try { head.setPointerCapture(e.pointerId); } catch (err) {}
       const move = ev => {
         const nx = CH.clamp(ox + (ev.clientX - sx), -r.width + 80, window.innerWidth - 80);
         const ny = CH.clamp(oy + (ev.clientY - sy), 40, window.innerHeight - 60);
@@ -115,12 +117,12 @@
 
     rec.el.querySelectorAll('[data-rs]').forEach(h => {
       h.addEventListener('pointerdown', e => {
-        if (rec.maximized) return;
+        if (rec.maximized || rec.mobile || window.innerWidth < 768) return;
         e.stopPropagation();
         const dir = h.dataset.rs;
         const r = rec.el.getBoundingClientRect();
         const sx = e.clientX, sy = e.clientY;
-        h.setPointerCapture(e.pointerId);
+        try { h.setPointerCapture(e.pointerId); } catch (err) {}
         const move = ev => {
           const dx = ev.clientX - sx, dy = ev.clientY - sy;
           let w = r.width, hgt = r.height, l = r.left, t = r.top;
@@ -140,6 +142,7 @@
   }
 
   function setMax(rec) {
+    if (rec.mobile) return;
     if (!rec.maximized) {
       rec.prev = { left: rec.el.style.left, top: rec.el.style.top, width: rec.el.style.width, height: rec.el.style.height };
       rec.el.classList.add('max');
@@ -535,7 +538,11 @@
   };
 
   window.addEventListener('resize', () => {
+    const nowMobile = window.innerWidth < 768;
     wins.forEach(rec => {
+      if (nowMobile && !rec.maximized) { rec.prev = { left: rec.el.style.left, top: rec.el.style.top, width: rec.el.style.width, height: rec.el.style.height }; setMax(rec); }
+      if (!nowMobile && rec.mobile && rec.maximized) { /* يفضل مكبّر لحد ما المستخدم يصغّره */ }
+      rec.mobile = nowMobile;
       if (rec.maximized) return;
       const r = rec.el.getBoundingClientRect();
       if (r.right > window.innerWidth) rec.el.style.left = Math.max(8, window.innerWidth - r.width - 8) + 'px';
