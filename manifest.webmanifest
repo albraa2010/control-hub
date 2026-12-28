@@ -1,13 +1,13 @@
 {
-  "name": "Control Hub",
+  "name": "Control Hub — مساحة عمل افتراضية",
   "short_name": "Control Hub",
-  "description": "منصة واحدة لكل وسائل التواصل، بحدود يومية ووضع مذاكرة ونوم.",
+  "description": "مساحة عمل افتراضية جوه المتصفح: نوافذ، تطبيقات، حدود وقت، أوضاع تركيز وتقارير.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#080910",
-  "theme_color": "#080910",
+  "orientation": "any",
+  "background_color": "#0B0D14",
+  "theme_color": "#0B0D14",
   "dir": "rtl",
   "lang": "ar",
   "icons": [

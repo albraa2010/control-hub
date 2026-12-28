@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Control Hub — أنت تتحكم في وقتك</title>
-<meta name="description" content="منصة شخصية واحدة تجمع كل وسائل التواصل، بحدود يومية ووضع مذاكرة ووضع نوم وتقارير.">
-<meta name="theme-color" content="#0A0B12">
+<title>Control Hub — مساحة عمل افتراضية</title>
+<meta name="description" content="مساحة عمل افتراضية جوه المتصفح: سطح مكتب، نوافذ، تطبيقات، حدود وقت، أوضاع تركيز وتقارير.">
+<meta name="theme-color" content="#0B0D14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
@@ -16,10 +16,21 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <div id="boot" class="boot">
+    <div class="boot-mark">◈</div>
+    <div class="boot-name">Control Hub</div>
+    <div class="boot-sub">بتحميل مساحة العمل…</div>
+  </div>
+
   <div id="shell" class="shell"></div>
-  <div id="modalRoot"></div>
-  <div id="blockRoot"></div>
+  <div id="winLayer" class="win-layer"></div>
   <div id="toastRoot" class="toast-root" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="supabase.js"></script>
   <script src="app.js"></script>
+  <script src="desktop.js"></script>
+  <script src="views.js"></script>
+  <script src="settings.js"></script>
 </body>
 </html>
