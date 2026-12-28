@@ -269,11 +269,13 @@
   function renderDock() {
     const dock = document.getElementById('dock');
     if (!dock) return;
-    const running = Array.from(wins.keys()).filter(k => !CH.isSystem(k) || true);
+    const running = Array.from(wins.keys());
     const pinned = pinnedKeys();
     const items = [];
     pinned.forEach(k => items.push({ key: k, pinned: true }));
-    ['control', 'reports', 'focus', 'settings'].forEach(k => { if (running.indexOf(k) !== -1 && items.every(i => i.key !== k)) items.push({ key: k, pinned: false }); });
+    if (window.innerWidth >= 768) {
+      ['control', 'reports', 'focus', 'settings'].forEach(k => { if (running.indexOf(k) !== -1 && items.every(i => i.key !== k)) items.push({ key: k, pinned: false }); });
+    }
 
     dock.innerHTML =
       '<button class="dock-start" data-act="panel:start" title="' + CH.t('start') + '" aria-label="' + CH.t('start') + '">' +
@@ -516,7 +518,7 @@
       if (DB.user) {
         CH.state.user = { id: DB.user.id, email: DB.user.email };
         await CH.pullWorkspace();
-        DB.registerDevice(CH.state.device);
+        await DB.registerDevice(CH.state.device);
         CH.Desktop.refreshAll();
         CH.emit('change');
       }
@@ -524,7 +526,7 @@
         if (user) {
           CH.state.user = { id: user.id, email: user.email };
           await CH.pullWorkspace();
-          DB.registerDevice(CH.state.device);
+          await DB.registerDevice(CH.state.device);
           CH.save(true);
           CH.Desktop.refreshAll();
           CH.emit('change');
