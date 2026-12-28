@@ -173,7 +173,8 @@ window.CHDB = (function () {
   async function upsert(table, row, onConflict) {
     if (!ready || !user) { enqueue(table, row, onConflict, 'upsert'); return { ok: false, queued: true }; }
     try {
-      const { error } = await client.from(table).upsert(row, onConflict ? { onConflict } : undefined);
+      const payload = Object.assign({}, row, { user_id: user.id });
+      const { error } = await client.from(table).upsert(payload, onConflict ? { onConflict } : undefined);
       if (error) { enqueue(table, row, onConflict, 'upsert'); return { ok: false, error: error.message, queued: true }; }
       return { ok: true };
     } catch (e) { enqueue(table, row, onConflict, 'upsert'); return { ok: false, error: e.message, queued: true }; }
@@ -182,7 +183,8 @@ window.CHDB = (function () {
   async function insert(table, row) {
     if (!ready || !user) { enqueue(table, row, null, 'insert'); return { ok: false, queued: true }; }
     try {
-      const { error } = await client.from(table).insert(row);
+      const payload = Object.assign({}, row, { user_id: user.id });
+      const { error } = await client.from(table).insert(payload);
       if (error) { enqueue(table, row, null, 'insert'); return { ok: false, error: error.message, queued: true }; }
       return { ok: true };
     } catch (e) { enqueue(table, row, null, 'insert'); return { ok: false, error: e.message, queued: true }; }
@@ -223,8 +225,9 @@ window.CHDB = (function () {
     for (const job of q) {
       try {
         let res;
-        if (job.mode === 'insert') res = await client.from(job.table).insert(job.row);
-        else res = await client.from(job.table).upsert(job.row, job.onConflict ? { onConflict: job.onConflict } : undefined);
+        const payload = Object.assign({}, job.row, { user_id: user.id });
+        if (job.mode === 'insert') res = await client.from(job.table).insert(payload);
+        else res = await client.from(job.table).upsert(payload, job.onConflict ? { onConflict: job.onConflict } : undefined);
         if (res.error) keep.push(job);
       } catch (e) { keep.push(job); }
     }
