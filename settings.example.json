@@ -1,0 +1,116 @@
+{
+  "v": 1,
+  "createdAt": 0,
+  "introSeen": true,
+  "pin": null,
+  "apps": [
+    {
+      "id": "facebook",
+      "name": "فيسبوك",
+      "url": "https://www.facebook.com",
+      "color": "#1877F2",
+      "glyph": "f",
+      "limit": 30,
+      "essential": false
+    },
+    {
+      "id": "instagram",
+      "name": "إنستجرام",
+      "url": "https://www.instagram.com",
+      "color": "#E1306C",
+      "glyph": "IG",
+      "limit": 20,
+      "essential": false
+    },
+    {
+      "id": "youtube",
+      "name": "يوتيوب",
+      "url": "https://www.youtube.com",
+      "color": "#FF0033",
+      "glyph": "▶",
+      "limit": 45,
+      "essential": false
+    },
+    {
+      "id": "tiktok",
+      "name": "تيك توك",
+      "url": "https://www.tiktok.com",
+      "color": "#00E0D5",
+      "glyph": "♪",
+      "limit": 20,
+      "essential": false
+    },
+    {
+      "id": "whatsapp",
+      "name": "واتساب",
+      "url": "https://web.whatsapp.com",
+      "color": "#25D366",
+      "glyph": "✆",
+      "limit": null,
+      "essential": true
+    },
+    {
+      "id": "telegram",
+      "name": "تيليجرام",
+      "url": "https://web.telegram.org",
+      "color": "#2AABEE",
+      "glyph": "✈",
+      "limit": 30,
+      "essential": true
+    },
+    {
+      "id": "x",
+      "name": "إكس",
+      "url": "https://x.com",
+      "color": "#8A90A6",
+      "glyph": "X",
+      "limit": 15,
+      "essential": false
+    },
+    {
+      "id": "reddit",
+      "name": "ريديت",
+      "url": "https://www.reddit.com",
+      "color": "#FF4500",
+      "glyph": "r",
+      "limit": null,
+      "essential": false
+    }
+  ],
+  "limits": {
+    "shared": {
+      "study": 160,
+      "vacation": 240
+    },
+    "perApp": {
+      "study": {},
+      "vacation": {}
+    },
+    "study": {
+      "enabled": true,
+      "start": "08:00",
+      "end": "14:00"
+    },
+    "sleep": {
+      "enabled": true,
+      "start": "23:00",
+      "end": "06:00"
+    },
+    "breaks": [
+      {
+        "id": "br-1",
+        "label": "راحة",
+        "start": "11:00",
+        "end": "11:20"
+      }
+    ]
+  },
+  "overrides": {},
+  "usage": {},
+  "attempts": {},
+  "log": [],
+  "emergencyUntil": null,
+  "bypass": {},
+  "session": null,
+  "lastSeen": 0
+}
